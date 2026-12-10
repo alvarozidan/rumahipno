@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary : #3d164b;
+    --color-accent  : #7a3f91;
+    --color-lavender: #f5eff8;
+    --color-line    : #ede6f2;
+    --color-cream   : #fcf7ec;
+    --color-wa      : #1b7f3e;
+    --color-wa-dark : #156631; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f8f2fb 22%,
+        #ffffff 42%,
+        #fbf6fd 62%,
+        #ffffff 80%,
+    );
+    background-attachment: scroll;
+}
+
+section[id] {
+    scroll-margin-top: 80px;
+}

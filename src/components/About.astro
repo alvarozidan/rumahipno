@@ -1,0 +1,44 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import Icon from "./Icon.astro";
+import { site, aboutCards } from "../data/siteData";
+---
+
+<section id="tentang" class="py-12 lg:py-16">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader
+      badge="TENTANG PRAKTISI"
+      title={`Mengenal ${site.practitioner}`}
+      subtitle="Pendekatan yang hangat, personal, dan berfokus pada kenyamananmu."
+    />
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Card kiri -->
+      <div class="rounded-3xl bg-lavender p-8 sm:p-10">
+        <h3 class="text-2xl font-bold leading-snug text-primary">
+          Hipnoterapi sebagai ruang untuk bertumbuh
+        </h3>
+        <p class="mt-4 leading-relaxed text-primary/70">
+          {site.practitioner} mendampingi klien menggunakan teknik relaksasi dan sugesti positif
+          untuk membantu pikiran bawah sadar lebih tenang dan terarah. Setiap sesi disesuaikan
+          dengan kebutuhan, ritme, dan kenyamananmu, tanpa paksaan dan tanpa penghakiman.
+        </p>
+      </div>
+
+      <!-- 3 card kanan -->
+      <div class="flex flex-col gap-4">
+        {aboutCards.map((c) => (
+          <div class="flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lavender text-primary">
+              <Icon name={c.icon} class="h-5 w-5" />
+            </div>
+            <div>
+              <h4 class="font-bold text-primary">{c.title}</h4>
+              <p class="mt-1 text-sm leading-relaxed text-primary/70">{c.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

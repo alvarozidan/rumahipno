@@ -1,0 +1,16 @@
+---
+interface Props {
+    badge       : string;
+    title       : string;
+    subtitle?   : string;
+}
+const { badge, title, subtitle } = Astro.props;
+---
+
+<div class="mb-10 max-w-2xl">
+    <span class="inline-block rounded-full border border-line bg-lavender px-3.5 py-1 text-[11px] font-bold tracking-widest text-primary">
+        {badge}
+    </span>
+    <h2 class="mt-4 text-3xl font-extrabold leading-tight text-primary sm:text-4xl">{title}</h2>
+    {subtitle && <p class="mt-3 text-base leading-relaxed text-primary/70">{subtitle}</p>}
+</div>

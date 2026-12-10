@@ -1,0 +1,44 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import Icon from "./Icon.astro";
+import { services } from "../data/siteData";
+import type { Tone } from "../data/siteData";
+
+const toneClass: Record<Tone, string> = {
+    white   :  "bg-white border-line",
+    cream   :  "bg-cream border-[#F2E8CF]",
+    lavender: "bg-lavender border-line",
+    gray    :   "bg-slate-50 border-line",
+};
+---
+
+<section id="layanan" class="py-12 lg:py-16">
+    <div class="mx-auto max-w-6xl px-5">
+        <SectionHeader
+            badge="LAYANAN HIPNOTERAPI"
+            title="Temukan dukungan yang sesuai dengan kebutuhan Anda"
+            subtitle="Setiap orang punya perjalanan berbeda. Pilih area yang paling dekat dengan yang Anda rasakan.
+        "/>
+
+        <div class="grid gap-6 md:grid-cols-2">
+            {services.map((s) => (
+                <div class={`flex flex-col rounded-3xl border p-7 ${toneClass[s.tone]}`}>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white">
+                        <Icon name={s.icon} class="h-5 w-5" />
+                    </div>
+                    <h3 class="mt-4 text-xl font-bold text-primary">{s.title}</h3>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        {s.tags.map((t) => (
+                            <span class="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-primary">
+                                {t}
+                            </span>
+                        ))}
+                    </div>
+
+                    <p class="mt-auto pt-6 text-xs leading-relaxed text-primary/60">{s.note}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

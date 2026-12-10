@@ -1,0 +1,55 @@
+---
+import Icon from "./Icon.astro";
+import { site, heroTrust, waLink } from "../data/siteData";
+---
+
+<section>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-2 lg:py-20">
+        <div>
+            <span class="inline-block rounded-full border border-line bg-lavender px-3.5 py-1 text-[11px] font-bold tracking-widest text-primary">
+                PRAKTISI HIPNOTERAPI DI WONOSOBO
+            </span>
+
+            <h1 class="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-primary sm:text-5xl">
+                Tenangkan Pikiran,
+                <span class="text-accent">Pulihkan Emosi Bersama Ahlinya Hipnoterapi</span>
+            </h1>
+
+            <p class="mt-5 max-w-lg text-base leading-relaxed text-primary/70">
+                Dapatkan pendampingan hipnoterapi yang personal dan empatik. Di ruang yang aman dan
+                tanpa penghakiman, kamu dibimbing perlahan untuk lebih tenang, percaya diri, dan
+                berdaya menghadapi hari-harimu.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href={waLink()} target="_blank" rel="noopener"
+                    class="rounded-full bg-wa px-6 py-3 text-sm font-semibold text-white transition hover:bg-wa-dark">
+                    Konsultasi Sekarang
+                </a>
+                <a href="#layanan"
+                    class="rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold text-primary transition hover:bg-lavender">
+                    Lihat Layanan
+                </a>
+            </div>
+
+            <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                {heroTrust.map((t) => (
+                    <li class="flex items-center gap-2 text-sm text-primary/70">
+                        <Icon name="check" class="h-4 w-4 text-wa" />
+                    </li>
+                ))}
+            </ul>
+        </div>
+
+        <div class="relative rounded-[2rem] bg-primary p-6 sm:p-10">
+            <div class="mx-auto flex aspect-[4/5] max-w-sm flex-col items-center justify-center rounded-t-full rounded-b-3xl bg-lavender px-6 text-center">
+                <div class="h-20 w-20 rounded-full bg-accent/70"></div>
+                <p class="mt-2 text-xs font-bold tracking-widest text-primary">{site.practitioner.toUpperCase()}</p>
+               <img src="/mao-mao.jpg" alt="Mao Mao" class="mx-auto aspect-[4/5] max-w-sm rounded-t-full rounded-b-3xl object-cover">
+            </div>
+            <div class="mx-auto mt-5 max-w-sm rounded-full bg-black/30 px-5 py-3 text-center text-xs font-medium text-white">
+                Hipnoterapis • Konselor • Wonosobo
+            </div>
+        </div>
+    </div>
+</section>

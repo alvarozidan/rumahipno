@@ -1,0 +1,19 @@
+---
+import { site, navLinks } from "../data/siteData";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-primary text-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between">
+        <div>
+            <p class="text-xl font-extrabold">{site.name}</p>
+            <p class="mt-1 text-xs text-white/60">{site.tagline}</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
+            {navLinks.map((l) => <a href={l.href} class="hover:text-white">{l.label}</a>)}
+        </nav>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+        © {year} {site.name}. Semua hak dilindungi.
+    </div>
+</footer>

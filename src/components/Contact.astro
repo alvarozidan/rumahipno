@@ -2,6 +2,8 @@
 import SectionHeader from "./SectionHeader.astro";
 import Icon from "./Icon.astro";
 import { site, waLink } from "../data/siteData";
+
+const mapsLink = "https://www.google.com/maps?q=-7.3333002,109.916448&z=17&hl=id";
 ---
 
 <section id="kontak" class="py-12 lg:py-16">
@@ -9,82 +11,88 @@ import { site, waLink } from "../data/siteData";
         <SectionHeader
             badge="KONTAK"
             title="Mari mulai dengan sebuah percakapan"
-            subtitle="Hubungi kami kapan saja. Kami akan membalas dengan ramah dan tanpa tekanan."
+            subtitle="Chat dulu lewat WhatsApp, kami balas di jam operasional dengan ramah dan tanpa tekanan."
         />
 
         <div class="grid gap-6 lg:grid-cols-2">
-            <div class="rounded-3xl border border-line bg-white p-8">
-                <dl class="space-y-5 text-sm">
+            <!-- Kiri: cara menghubungi -->
+            <div class="flex flex-col rounded-3xl border border-line bg-white p-8">
+                <span class="w-fit rounded-full border border-line bg-lavender px-3.5 py-1 text-[11px] font-bold tracking-widest text-primary">
+                    HUBUNGI KAMI
+                </span>
+
+                <dl class="mt-6 space-y-5 text-sm">
                     <div>
-                        <dt class="text-[11px] font-bold tracking-widest text-primary/50">
-                            ALAMAT
-                        </dt>
-                        <dd class="mt-1 font-semibold text-primary">
-                            {site.address}
-                        </dd>
+                        <dt class="text-[11px] font-bold tracking-widest text-primary/50">WHATSAPP</dt>
+                        <dd class="mt-1 text-lg font-bold text-primary">{site.phoneDisplay}</dd>
                     </div>
                     <div>
-                        <dt class="text-[11px] font-bold tracking-widest text-primary/50">
-                            TELEPON / WHATSAPP
-                        </dt>
-                        <dd class="mt-1 font-semibold text-primary">
-                            {site.phoneDisplay}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt class="text-[11px] font-bold tracking-widest text-primary/50">
-                            MEDIA SOSIAL
-                        </dt>
-                        <dd class="mt-1 flex flex-wrap gap-x-3 font-semibold text-primary">
-                            {site.socials.map((s, i) => (
-                                <>
-                                    <a
-                                        href={s.href}
-                                        target="_blank"
-                                        rel="noopener"
-                                        class="hover:text-accent"
-                                    >
-                                        {s.label}
-                                    </a>
-                                    {i < site.socials.length - 1 && (
-                                        <span class="text-primary/30">•</span>
-                                    )}
-                                </>
+                        <dt class="text-[11px] font-bold tracking-widest text-primary/50">MEDIA SOSIAL</dt>
+                        <dd class="mt-2 flex flex-wrap gap-2">
+                            {site.socials.map((s) => (
+                                <a
+                                    href={s.href}
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="rounded-full border border-line px-4 py-1.5 font-semibold text-primary transition hover:border-accent hover:text-accent"
+                                >
+                                    {s.label}
+                                </a>
                             ))}
                         </dd>
                     </div>
                 </dl>
+
                 <a
                     href={waLink()}
                     target="_blank"
                     rel="noopener"
-                    class="mt-7 inline-block rounded-full bg-wa px-6 py-3 text-sm font-semibold text-white transition hover:bg-wa-dark"
+                    class="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-wa px-6 py-3 text-sm font-semibold text-white transition hover:bg-wa-dark"
+                    style="margin-top: 2rem"
                 >
+                    <Icon name="chat" class="h-4 w-4" />
                     Chat WhatsApp
                 </a>
             </div>
 
-            <div class="flex h-full flex-col rounded-3xl bg-primary p-8 text-white">
+            <!-- Kanan: lokasi & jam -->
+            <div class="flex flex-col rounded-3xl bg-primary p-8 text-white">
                 <span class="w-fit rounded-full bg-white/15 px-3.5 py-1 text-[11px] font-bold tracking-widest">
-                    OPERASIONAL
+                    LOKASI &amp; JAM PRAKTIK
                 </span>
-                <div class="mt-6">
-                    <div class="flex items-center gap-2 text-white/80">
-                        <Icon name="pin" class="h-5 w-5" />
-                        <span class="text-sm">Lokasi Praktik</span>
+
+                <div class="mt-6 flex items-start gap-3">
+                    <Icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-white/80" />
+                    <div>
+                        <p class="font-semibold leading-relaxed">{site.address}</p>
+                        <a
+                            href={mapsLink}
+                            target="_blank"
+                            rel="noopener"
+                            class="mt-2 inline-block text-sm font-semibold text-[#fdba74] underline-offset-4 hover:underline"
+                        >
+                            Buka di Google Maps →
+                        </a>
                     </div>
-                    <h3 class="mt-3 text-2xl font-bold">
-                        Distrik Istana Dalam
-                    </h3>
-                    <p class="mt-2 text-sm leading-relaxed text-white/70">
-                        Sesi tatap muka dilakukan di lokasi yang tenang dan
-                        privat. Detail lokasi akan dikirim setelah jadwal
-                        disepakati.
-                    </p>
-                    <p class="mt-4 flex items-center gap-2 text-sm text-white/80">
-                        <Icon name="clock" class="h-4 w-4" /> {site.hours}
-                    </p>
                 </div>
+
+                <div class="my-6 h-px bg-white/15"></div>
+
+                <div class="flex items-start gap-3">
+                    <Icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-white/80" />
+                    <dl class="w-full space-y-2 text-sm">
+                        {site.hours.map((h) => (
+                            <div class="flex justify-between gap-4">
+                                <dt class="font-semibold">{h.days}</dt>
+                                <dd class="text-white/80">{h.time}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+
+                <p class="mt-auto pt-6 text-xs leading-relaxed text-white/60">
+                    Sesi tatap muka dilakukan secara privat. Jadwal dikonfirmasi lewat WhatsApp terlebih dahulu.
+                </p>
             </div>
         </div>
     </div>

@@ -1,7 +1,7 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
 import Icon from "./Icon.astro";
-import { eventServices, eventGallery } from "../data/siteData";
+import { eventGallery } from "../data/siteData";
 ---
 
 <section id="dokumentasi" class="py-12 lg:py-16">
@@ -12,26 +12,14 @@ import { eventServices, eventGallery } from "../data/siteData";
             subtitle="Selain hipnoterapi, Babe Aries juga hadir sebagai narasumber dan trainer di berbagai acara."
         />
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {eventServices.map((s) => (
-                <div class="rounded-2xl border border-line bg-white p-5">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white">
-                        <Icon name={s.icon} class="h-5 w-5"/>
-                    </div>
-                    <h3 class="mt-4 font-bold text-primary">{s.title}</h3>
-                    <p class="mt-1.5 text-sm leading-relaxed text-primary/70">{s.desc}</p>
-                </div>
-            ))}
-        </div>
-
-        <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <div class="mt-0 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {eventGallery.map((g) => (
-                <figure class="group relative overflow-hidden rounded-2xl border border-line bg-lavender">
+                <figure class="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-lavender">
                     <img 
                         src={g.src}
                         alt={g.title}
                         loading="lazy"
-                        class="aspect-[4-3] w-full object-cover transition duration-500 group-hover:scale-105"
+                        class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent p-4 text-white">
                         <span class="inline-block rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold tracking-wide">

@@ -2,15 +2,17 @@ export const site = {
     name            : "Rumahipno",
     tagline         : "Hipnoterapi & Konseling",
     practitioner    : "Babe Aries",
-    whatsapp        : "628995482831",   
+    whatsapp        : "6281328881482",   
     waMessage       : "Halo Babe Aries, saya ingin konsultasi hipnoterapi.",
-    address         : "Distrik Istana Dalam",
-    phoneDisplay    : "0899-5482-831",
-    hours           : "Senin - Sabtu, 09.00 - 17.00 WIB",
+    address         : "Perumahan Manggisan Indah, Blok G3, RT 005/RW 006, Kelurahan Mudal, Kecamatan Mojotengah, Kabupaten Wonosobo, Jawa Tengah.",
+    phoneDisplay    : "0813-2888-1482",
+    hours           : [
+        { days: "Senin - Jumat", time: "16.00 - 21.00 WIB" },
+        { days: "Sabtu - Ahad", time: "08.00 - 21.00 WIB" },
+    ],
     socials         : [
-        { label: "Instagram", href: "https://www.instagram.com/zidane.roal?hvrq=czRuYXpheHRsejl0" },
-        { label: "Facebook", href: "https://www.facebook.com/share/19kyrwTrZX" },
-        { label: "Youtube", href: "https://youtube.com/@tirtapengpengpeng?si=eOrp73jvs93xsXUL" },
+        { label: "Instagram", href: "https://www.instagram.com/rumahhipno_wsb?dmpr=ZDNlZDc0MzIxNw==" },
+        { label: "Youtube", href: "https://www.youtube.com/@rumahipno_wsb" },
     ],
 };
 
@@ -20,10 +22,10 @@ export const waLink = (msg: string = site.waMessage) =>
 export const navLinks = [
     { label: "Tentang", href: "#tentang" },
     { label: "Layanan", href: "#layanan" },
+    { label: "Dokumentasi", href: "#dokumentasi" },
     { label: "Alur", href: "#alur" },
     { label: "FAQ", href: "#faq" },
     { label: "Kontak", href: "#kontak" },
-    { label: "Dokumentasi", href: "#dokumentasi" },
 ];
 
 export const heroTrust = ["Sesi privat & rahasia", "Tanpa obat-obatan"];
@@ -49,39 +51,70 @@ export const aboutCards = [
 export type Tone = "white" | "cream" | "lavender" | "gray";
 
 export const services: {
-    icon    : string;
-    title   : string;
-    tone    : Tone;
-    tags    : string[];
-    note    : string;
+    icon: string;
+    title: string;
+    tone: Tone;
+    tags: string[];
+    note: string;
 }[] = [
     {
-        icon    : "smile",
-        title   : "Kesehatan Mental & Emosional",
-        tone    : "white",
-        tags    : ["Cemas", "Stres", "Trauma", "Pengelolaan Emosi"],
-        note    : "Bukan pengganti diagnosis dokter atau psikiater.",
+        icon: "smile",
+        title: "Kesehatan Mental & Emosional",
+        tone: "white",
+        tags: ["Cemas", "Stres", "Trauma", "Pengelolaan Emosi"],
+        note: "Bukan pengganti diagnosis dokter atau psikiater.",
     },
     {
-        icon    : "sprout",
-        title   : "Pengembangan Diri & Habit",
-        tone    : "cream",
-        tags    : ["Percaya diri", "Fokus", "Kebiasaan buruk", "Public Speaking"],
-        note    : "Cocok untuk perubahan kebiasaan yang ingin anda bangun.",
+        icon: "sprout",
+        title: "Pengembangan Diri & Habit",
+        tone: "cream",
+        tags: ["Percaya diri", "Fokus", "Kebiasaan buruk", "Mental block"],
+        note: "Cocok untuk perubahan kebiasaan yang ingin Anda bangun.",
     },
     {
-        icon    : "bulb",
-        title   : "Motivasi & Edukasi",
-        tone    : "lavender",
-        tags    : ["Motivasi", "Belajar", "Mental block", "Pengembangan diri"],
-        note    : "Untuk pelajar, mahasiswa, maupun pekerja",
+        icon: "bulb",
+        title: "Belajar & Produktivitas",
+        tone: "lavender",
+        tags: ["Motivasi belajar", "Konsentrasi", "Manajemen waktu"],
+        note: "Untuk pelajar, mahasiswa, maupun pekerja.",
     },
     {
-        icon    : "users",
-        title   : "Layanan Khusus",
-        tone    : "gray",
-        tags    : ["Anak & Remaja", "Konseling", "Hipnoterapi Anak", "Layanan Keluarga"],
-        note    : "Untuk anak dan remaja, pendampingan orang tua dianjurkan.",
+        icon: "users",
+        title: "Anak, Remaja & Keluarga",
+        tone: "gray",
+        tags: ["Hipnoterapi Anak", "Remaja", "Konseling", "Layanan Keluarga"],
+        note: "Untuk anak dan remaja, pendampingan orang tua dianjurkan.",
+    },
+];
+
+export const speakerServices: typeof services = [
+    {
+        icon: "users",
+        title: "Narasumber Parenting",
+        tone: "white",
+        tags: ["Pola asuh", "Komunikasi orang tua & anak", "Keluarga harmonis"],
+        note: "Untuk sekolah, komunitas, dan instansi.",
+    },
+    {
+        icon: "megaphone",
+        title: "Motivator",
+        tone: "cream",
+        tags: ["Motivasi siswa", "Motivasi karyawan", "Mental positif"],
+        note: "Sesi inspiratif untuk sekolah, kantor, dan komunitas.",
+    },
+    {
+        icon: "headset",
+        title: "Customer Service Trainer",
+        tone: "lavender",
+        tags: ["Pelayanan prima", "Komunikasi efektif", "Etika kerja"],
+        note: "Pelatihan untuk tim yang berhadapan langsung dengan pelanggan.",
+    },
+    {
+        icon: "mic",
+        title: "Public Speaking Trainer",
+        tone: "gray",
+        tags: ["Percaya diri tampil", "Teknik berbicara", "Mengatasi gugup"],
+        note: "Bisa untuk pelajar, guru, maupun karyawan.",
     },
 ];
 
@@ -116,9 +149,9 @@ export const eventServices = [
 
 export const eventGallery = [
     { src: "/events/event-1.jpg", title: "Seminar Parenting",          category: "Parenting" },
-    { src: "/events/event-1.jpg", title: "Seminar Parenting",          category: "Motivator" },
-    { src: "/events/event-1.jpg", title: "Pelatihan Customer Service", category: "Customer Service" },
-    { src: "/events/event-1.jpg", title: "Workshop Public Speaking",   category: "Public Speaking" },
-    { src: "/events/event-1.jpg", title: "Talkshow Keluarga",          category: "Parenting" },
-    { src: "/events/event-1.jpg", title: "Pelatihan Tim",              category: "Motivator" },
+    { src: "/events/event-2.jpg", title: "Seminar Parenting",          category: "Motivator" },
+    { src: "/events/event-3.jpg", title: "Pelatihan Customer Service", category: "Customer Service" },
+    { src: "/events/event-4.jpg", title: "Workshop Public Speaking",   category: "Public Speaking" },
+    { src: "/events/event-5.jpg", title: "Talkshow Keluarga",          category: "Parenting" },
+    { src: "/events/event-6.jpg", title: "Pelatihan Tim",              category: "Motivator" },
 ];

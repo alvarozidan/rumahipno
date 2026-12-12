@@ -1,9 +1,9 @@
 export const site = {
     name            : "Rumahipno",
     tagline         : "Hipnoterapi & Konseling",
-    practitioner    : "Mao Mao",
+    practitioner    : "Babe Aries",
     whatsapp        : "628995482831",   
-    waMessage       : "Halo Mao Mao, saya ingin konsultasi hipnoterapi.",
+    waMessage       : "Halo Babe Aries, saya ingin konsultasi hipnoterapi.",
     address         : "Distrik Istana Dalam",
     phoneDisplay    : "0899-5482-831",
     hours           : "Senin - Sabtu, 09.00 - 17.00 WIB",
@@ -23,6 +23,7 @@ export const navLinks = [
     { label: "Alur", href: "#alur" },
     { label: "FAQ", href: "#faq" },
     { label: "Kontak", href: "#kontak" },
+    { label: "Dokumentasi", href: "#dokumentasi" },
 ];
 
 export const heroTrust = ["Sesi privat & rahasia", "Tanpa obat-obatan"];
@@ -104,4 +105,20 @@ export const faqs = [
         q: "Apakah hipnoterapi aman untuk anak-anak?",
         a: "Aman bila dilakukan oleh pendekatan yang tepat dan pendampingan orang tua. Pendekatannya disesuaikan dengan usia anak.",
     },
+];
+
+export const eventServices = [
+    { icon:"users",     title: "Narasumber Parenting",      desc: "Berbagi wawasan pola asuh dan komunikasi orang tua dengan anak." },
+    { icon:"megaphone", title: "Motivator",                 desc: "Sesi inspiratif untuk membangkitkan semangat dan mental positif." },
+    { icon:"headset",   title: "Customer Service Trainer",  desc: "Pelatihan pelayanan prima dan komunikasi efektif dengan pelanggan." },
+    { icon:"mic",       title: "Public Speaking Trainer",   desc: "Latihan berbicara di depan umum agar tampil percaya diri." },
+];
+
+export const eventGallery = [
+    { src: "/events/event-1.jpg", title: "Seminar Parenting",          category: "Parenting" },
+    { src: "/events/event-1.jpg", title: "Seminar Parenting",          category: "Motivator" },
+    { src: "/events/event-1.jpg", title: "Pelatihan Customer Service", category: "Customer Service" },
+    { src: "/events/event-1.jpg", title: "Workshop Public Speaking",   category: "Public Speaking" },
+    { src: "/events/event-1.jpg", title: "Talkshow Keluarga",          category: "Parenting" },
+    { src: "/events/event-1.jpg", title: "Pelatihan Tim",              category: "Motivator" },
 ];
